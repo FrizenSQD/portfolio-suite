@@ -449,8 +449,15 @@
       .oss-grid { grid-template-columns: 1fr; }
     }
     @media (max-width: 560px) {
-      .card-body { padding: 18px 18px 20px; }
-      .card h2 { font-size: 22px; }
+      .topbar-inner { min-height: 52px; padding: 6px 0; }
+      .hero { padding: 20px 0 16px; }
+      h1 { font-size: 26px; line-height: 1.08; }
+      .hero-sub { margin-top: 8px; font-size: 14px; line-height: 1.45; }
+      .hero-meta { display: none; }
+      .controls { padding: 14px 0 4px; }
+      .grid { padding: 12px 0 40px; gap: 18px; }
+      .card-body { padding: 16px 16px 18px; }
+      .card h2 { font-size: 21px; }
     }
   </style>
 </head>
@@ -462,7 +469,7 @@
         <span id="brand-name">Тимур Тугарин</span>
       </a>
       <div class="top-actions">
-        <a class="nav-link" href="https://github.com/FrizenSQD" target="_blank" rel="noopener">GitHub · FrizenSQD</a><a class="nav-link" href="https://frizensqd.github.io/ampwave-26/" target="_blank" rel="noopener">AmpWave 26</a><a class="nav-link" href="https://frizensqd.github.io/subwatch-local/" target="_blank" rel="noopener">SubWatch</a>
+        <a class="nav-link" href="https://github.com/FrizenSQD?tab=repositories" target="_blank" rel="noopener">GitHub · All Repos</a><a class="nav-link" href="https://frizensqd.github.io/ampwave-26/" target="_blank" rel="noopener">AmpWave 26</a><a class="nav-link" href="https://frizensqd.github.io/subwatch-local/" target="_blank" rel="noopener">SubWatch</a>
         <div class="lang-toggle" role="group" aria-label="Language">
           <button type="button" class="lang-btn active" data-lang="ru">RU</button>
           <button type="button" class="lang-btn" data-lang="en">EN</button>
@@ -508,7 +515,7 @@
   </footer>
 
   <script>
-    const DATA = {"mode": "timur", "prefix": "../", "apps": [{"slug": "aether-core", "owner": "timur", "category": "engineering", "accent": "#2563EB", "bg": "#090D16", "dark": true, "title": "Aether Core Pro", "tag_ru": "Конфигуратор и симулятор", "tag_en": "Workstation Configurator", "copy_ru": "Инженерный конфигуратор рабочей станции: 15 правил совместимости, интерактивный X-Ray воздушных потоков, сравнение сборок A vs B и экспорт спецификации.", "copy_en": "Hardware workstation configurator with 15 real-time compatibility rules, interactive X-Ray airflow & thermal blueprint, A vs B build diff, and spec export.", "stack": ["React", "TypeScript", "Tailwind CSS", "Recharts"], "highlights_ru": ["15 правил + автоисправление", "X-Ray потоки и нагрев", "Сравнение A vs B и Share URL"], "highlights_en": ["15 rules + auto-fix engine", "Interactive X-Ray thermal map", "A vs B compare & Share URL"]}, {"slug": "kore-ai", "owner": "timur", "category": "ai", "accent": "#0EA5E9", "bg": "#0B1117", "dark": true, "title": "KoreAI", "tag_ru": "Локальный RAG и AI Security", "tag_en": "Local RAG & AI Security", "copy_ru": "Поиск по документам в браузере (BM25 + Hybrid Vectors), инспектор ранжирования, RBAC-роли доступа, детектор Prompt Injection и кликабельные цитаты.", "copy_en": "Browser-side hybrid document search (BM25 + semantic vectors), live ranking inspector, RBAC access roles, Prompt Injection guardrails, and verified citations.", "stack": ["React", "TypeScript", "PDF.js", "BM25 + Vectors"], "highlights_ru": ["Hybrid поиск + инспектор", "RBAC-фильтрация документов", "Защита от Prompt Injection"], "highlights_en": ["Hybrid search + trace inspector", "Live RBAC document ACLs", "Prompt Injection guardrails"]}, {"slug": "sentinel-lab", "owner": "timur", "category": "appsec", "accent": "#10B981", "bg": "#0B0E14", "dark": true, "title": "SentinelLab", "tag_ru": "AppSec, Android и 152-ФЗ", "tag_en": "AppSec, Android & Compliance", "copy_ru": "Интерактивный SAST-сканер с энтропией Шеннона, 6 кейсами с патч-диффом, калькулятором FIRST CVSS 3.1, матрицей STRIDE и выгрузкой SARIF 2.1.0.", "copy_en": "In-browser SAST & Shannon-entropy secret scanner with 6 patch-diff audit scenarios, FIRST CVSS 3.1 calculator, STRIDE risk radar, and SARIF 2.1.0 export.", "stack": ["React", "TypeScript", "Recharts", "SARIF 2.1.0"], "highlights_ru": ["SAST + энтропия Шеннона", "Калькулятор CVSS 3.1 и STRIDE", "Экспорт SARIF 2.1.0 и патч-дифф"], "highlights_en": ["SAST + Shannon entropy scan", "FIRST CVSS 3.1 & STRIDE radar", "SARIF 2.1.0 & patch diff"]}, {"slug": "kore-studio", "owner": "timur", "category": "web3d", "accent": "#38BDF8", "bg": "#090B10", "dark": true, "title": "Kore Studio", "tag_ru": "WebGL-сайт и CRM-воронка", "tag_en": "WebGL Site & Pipeline CRM", "copy_ru": "Сайт дизайн-бюро с 3 кастомными GLSL-шейдерами Three.js, модульным калькулятором КП и встроенной канбан-CRM с Drag-and-Drop и прогнозом выручки.", "copy_en": "Interactive studio site featuring 3 custom Three.js GLSL shader installations, proposal estimator (.md export), and a Drag-and-Drop CRM pipeline with Recharts analytics.", "stack": ["React", "TypeScript", "Three.js GLSL", "Recharts"], "highlights_ru": ["3 кастомных GLSL-шейдера", "Калькулятор + экспорт КП .md", "CRM Drag-and-Drop + прогноз"], "highlights_en": ["3 custom GLSL shader modes", "Estimator + .md proposal export", "Drag-and-Drop CRM & forecast"]}, {"slug": "nord-roast", "owner": "timur", "category": "tma", "accent": "#146356", "bg": "#EAEFEB", "dark": false, "title": "NordRoast", "tag_ru": "Telegram Mini App", "tag_en": "Telegram Mini App", "copy_ru": "Мини-приложение кофейни: живая слоёная чашка рецепта с кофеином и ккал, промокоды, трекер заказа с SVG QR-кодом и инспектор Telegram SDK с HMAC-SHA256.", "copy_en": "Specialty coffee Telegram Mini App with real-time layered cup recipe builder (caffeine/kcal), SVG pickup QR tracker, loyalty points, and live TMA SDK + HMAC inspector.", "stack": ["React", "TypeScript", "Telegram SDK", "Web Crypto"], "highlights_ru": ["Слоёный визуализатор рецепта", "SVG QR-код и трекер заказа", "Живой инспектор TMA SDK"], "highlights_en": ["Layered cup & nutrition engine", "SVG pickup QR & live tracker", "Live TMA SDK + HMAC inspector"]}], "oss": [{"name": "AmpWave 26", "tag_ru": "Живое демо · Web Audio PWA", "tag_en": "Live Demo · Web Audio PWA", "desc_ru": "Переосмысление Winamp 2.x на zero-dependency TypeScript: 10-полосный Web Audio эквалайзер, 60fps Canvas-визуализаторы и процедурные синт-треки.", "desc_en": "Zero-dependency TypeScript reimagining of Winamp 2.x with 10-band Web Audio EQ, 60fps Canvas visualizers, and procedural synth tracks.", "demo": "https://frizensqd.github.io/ampwave-26/", "repo": "https://github.com/FrizenSQD/ampwave-26", "lang": "TypeScript · Web Audio"}, {"name": "SubWatch Local", "tag_ru": "Живое демо · Offline PWA", "tag_en": "Live Demo · Offline PWA", "desc_ru": "Локальный трекер подписок без бэкенда: мультивалютный FX, SVG-аналитика расходов, календарь списаний и экспорт напоминаний в RFC 5545 .ics.", "desc_en": "Privacy-first zero-backend subscription tracker PWA with multi-currency FX, SVG analytics, billing calendar, and RFC 5545 .ics export.", "demo": "https://frizensqd.github.io/subwatch-local/", "repo": "https://github.com/FrizenSQD/subwatch-local", "lang": "TypeScript · PWA"}, {"name": "MIRAGE VPN", "tag_ru": "Open Source · Go + Android", "tag_en": "Open Source · Go + Android", "desc_ru": "Постквантовый (X25519 + ML-KEM-768) VPN-протокол с суб-16KB морфингом трафика, кооперативным desync и нативным Android-клиентом.", "desc_en": "Post-quantum (X25519 + ML-KEM-768) traffic-morphing VPN protocol with cooperative desync and native Android client.", "demo": null, "repo": "https://github.com/FrizenSQD/mirage-vpn", "lang": "Go · Cryptography"}, {"name": "ctxpack", "tag_ru": "Open Source · Python CLI", "tag_en": "Open Source · Python CLI", "desc_ru": "Упаковщик контекста репозиториев для AI-агентов и LLM с AST-сжатием, токен-чанкингом и автоматическим редактированием секретов.", "desc_en": "Repository context packer for AI coding agents & LLMs with AST skeleton compression, token chunking, and secret redaction.", "demo": null, "repo": "https://github.com/FrizenSQD/ctxpack", "lang": "Python · AST · AI"}, {"name": "tokencost-guard", "tag_ru": "Open Source · Go Proxy", "tag_en": "Open Source · Go Proxy", "desc_ru": "Zero-dependency Go reverse proxy для LLM с контролем бюджета, оценкой стоимости токенов и встроенным веб-дашбордом.", "desc_en": "Zero-dependency Go LLM reverse proxy enforcing token budgets with real-time cost estimator and embedded web dashboard.", "demo": null, "repo": "https://github.com/FrizenSQD/tokencost-guard", "lang": "Go · LLM FinOps"}, {"name": "envshield-audit", "tag_ru": "Open Source · Java 21 AppSec", "tag_en": "Open Source · Java 21 AppSec", "desc_ru": "CLI-инструмент поиска утечек секретов (энтропия Шеннона + SARIF 2.1.0), типизированной валидации .env и AES-256-GCM .env.vault.", "desc_en": "Zero-dependency Java 21 secret leak scanner (Shannon entropy + SARIF 2.1.0), typed .env validator, and AES-256-GCM .env.vault.", "demo": null, "repo": "https://github.com/FrizenSQD/envshield-audit", "lang": "Java 21 · AppSec"}], "copy": {"ru": {"title": "Тимур Тугарин · Full-Stack, AI & AppSec", "subtitle": "Инженерные веб-приложения, локальный RAG и AI Security, статический анализ кода, Telegram Mini Apps, Three.js / WebGL и open-source инструменты.", "meta": "TypeScript · React · Python (FastAPI) · Go · PostgreSQL · Three.js · OWASP", "all": "Все проекты", "timur": "Тимур Тугарин · Инженерия и AI", "alexey": "Алексей Чернов · UI/UX и 3D", "openDemo": "Открыть демо", "ossHeading": "Open-Source и живые инструменты", "ossSub": "Публичные репозитории и автономные веб-приложения без бэкенда на GitHub.", "liveBtn": "Живое демо", "codeBtn": "Исходный код", "disclaimer": "Все веб-приложения работают локально в браузере на демонстрационных данных. Реальные платежи, заявки и персональные данные не отправляются.", "navAll": "Общая витрина", "navTimur": "Тимур Тугарин", "navAlexey": "Алексей Чернов", "navGithub": "GitHub", "countLabel": "интерактивных веб-демо"}, "en": {"title": "Timur Tugarin · Full-Stack, AI & AppSec", "subtitle": "Production-minded web apps, self-hosted RAG & AI Security, AppSec SAST tooling, Telegram Mini Apps, Three.js WebGL, and open-source systems.", "meta": "TypeScript · React · Python (FastAPI) · Go · PostgreSQL · Three.js · OWASP", "all": "All projects", "timur": "Timur Tugarin · Engineering & AI", "alexey": "Alexey Chernov · UI/UX & 3D", "openDemo": "Launch live demo", "ossHeading": "Open-Source & Standalone Live Tools", "ossSub": "Public repositories and zero-backend web tools published on GitHub.", "liveBtn": "Live demo", "codeBtn": "Source code", "disclaimer": "Every web app runs locally in your browser using sample data. No real payments, leads, or personal data are transmitted.", "navAll": "All demos", "navTimur": "Timur Tugarin", "navAlexey": "Alexey Chernov", "navGithub": "GitHub", "countLabel": "interactive web demos"}}, "showOwnerFilter": false, "showOss": true};
+    const DATA = {"mode": "timur", "prefix": "../", "apps": [{"slug": "aether-core", "owner": "timur", "category": "engineering", "accent": "#2563EB", "bg": "#090D16", "dark": true, "title": "Aether Core Pro", "tag_ru": "Конфигуратор и симулятор", "tag_en": "Workstation Configurator", "copy_ru": "Инженерный конфигуратор рабочей станции: 15 правил совместимости, интерактивный X-Ray воздушных потоков, сравнение сборок A vs B и экспорт спецификации.", "copy_en": "Hardware workstation configurator with 15 real-time compatibility rules, interactive X-Ray airflow & thermal blueprint, A vs B build diff, and spec export.", "stack": ["React", "TypeScript", "Tailwind CSS", "Recharts"], "highlights_ru": ["15 правил + автоисправление", "X-Ray потоки и нагрев", "Сравнение A vs B и Share URL"], "highlights_en": ["15 rules + auto-fix engine", "Interactive X-Ray thermal map", "A vs B compare & Share URL"]}, {"slug": "kore-ai", "owner": "timur", "category": "ai", "accent": "#0EA5E9", "bg": "#0B1117", "dark": true, "title": "KoreAI", "tag_ru": "Локальный RAG и AI Security", "tag_en": "Local RAG & AI Security", "copy_ru": "Поиск по документам в браузере (BM25 + Hybrid Vectors), инспектор ранжирования, RBAC-роли доступа, детектор Prompt Injection и кликабельные цитаты.", "copy_en": "Browser-side hybrid document search (BM25 + semantic vectors), live ranking inspector, RBAC access roles, Prompt Injection guardrails, and verified citations.", "stack": ["React", "TypeScript", "PDF.js", "BM25 + Vectors"], "highlights_ru": ["Hybrid поиск + инспектор", "RBAC-фильтрация документов", "Защита от Prompt Injection"], "highlights_en": ["Hybrid search + trace inspector", "Live RBAC document ACLs", "Prompt Injection guardrails"]}, {"slug": "sentinel-lab", "owner": "timur", "category": "appsec", "accent": "#10B981", "bg": "#0B0E14", "dark": true, "title": "SentinelLab", "tag_ru": "AppSec, Android и 152-ФЗ", "tag_en": "AppSec, Android & Compliance", "copy_ru": "Интерактивный SAST-сканер с энтропией Шеннона, 6 кейсами с патч-диффом, калькулятором FIRST CVSS 3.1, матрицей STRIDE и выгрузкой SARIF 2.1.0.", "copy_en": "In-browser SAST & Shannon-entropy secret scanner with 6 patch-diff audit scenarios, FIRST CVSS 3.1 calculator, STRIDE risk radar, and SARIF 2.1.0 export.", "stack": ["React", "TypeScript", "Recharts", "SARIF 2.1.0"], "highlights_ru": ["SAST + энтропия Шеннона", "Калькулятор CVSS 3.1 и STRIDE", "Экспорт SARIF 2.1.0 и патч-дифф"], "highlights_en": ["SAST + Shannon entropy scan", "FIRST CVSS 3.1 & STRIDE radar", "SARIF 2.1.0 & patch diff"]}, {"slug": "kore-studio", "owner": "timur", "category": "web3d", "accent": "#38BDF8", "bg": "#090B10", "dark": true, "title": "Kore Studio", "tag_ru": "WebGL-сайт и CRM-воронка", "tag_en": "WebGL Site & Pipeline CRM", "copy_ru": "Сайт дизайн-бюро с 3 кастомными GLSL-шейдерами Three.js, модульным калькулятором КП и встроенной канбан-CRM с Drag-and-Drop и прогнозом выручки.", "copy_en": "Interactive studio site featuring 3 custom Three.js GLSL shader installations, proposal estimator (.md export), and a Drag-and-Drop CRM pipeline with Recharts analytics.", "stack": ["React", "TypeScript", "Three.js GLSL", "Recharts"], "highlights_ru": ["3 кастомных GLSL-шейдера", "Калькулятор + экспорт КП .md", "CRM Drag-and-Drop + прогноз"], "highlights_en": ["3 custom GLSL shader modes", "Estimator + .md proposal export", "Drag-and-Drop CRM & forecast"]}, {"slug": "nord-roast", "owner": "timur", "category": "tma", "accent": "#146356", "bg": "#EAEFEB", "dark": false, "title": "NordRoast", "tag_ru": "Telegram Mini App", "tag_en": "Telegram Mini App", "copy_ru": "Мини-приложение кофейни: живая слоёная чашка рецепта с кофеином и ккал, промокоды, трекер заказа с SVG QR-кодом и инспектор Telegram SDK с HMAC-SHA256.", "copy_en": "Specialty coffee Telegram Mini App with real-time layered cup recipe builder (caffeine/kcal), SVG pickup QR tracker, loyalty points, and live TMA SDK + HMAC inspector.", "stack": ["React", "TypeScript", "Telegram SDK", "Web Crypto"], "highlights_ru": ["Слоёный визуализатор рецепта", "SVG QR-код и трекер заказа", "Живой инспектор TMA SDK"], "highlights_en": ["Layered cup & nutrition engine", "SVG pickup QR & live tracker", "Live TMA SDK + HMAC inspector"]}], "oss": [{"name": "AmpWave 26", "tag_ru": "Живое демо · Web Audio PWA", "tag_en": "Live Demo · Web Audio PWA", "desc_ru": "Переосмысление Winamp 2.x на zero-dependency TypeScript: 10-полосный Web Audio эквалайзер, 60fps Canvas-визуализаторы и процедурные синт-треки.", "desc_en": "Zero-dependency TypeScript reimagining of Winamp 2.x with 10-band Web Audio EQ, 60fps Canvas visualizers, and procedural synth tracks.", "demo": "https://frizensqd.github.io/ampwave-26/", "repo": "https://github.com/FrizenSQD/ampwave-26", "lang": "TypeScript · Web Audio"}, {"name": "SubWatch Local", "tag_ru": "Живое демо · Offline PWA", "tag_en": "Live Demo · Offline PWA", "desc_ru": "Локальный трекер подписок без бэкенда: мультивалютный FX, SVG-аналитика расходов, календарь списаний и экспорт напоминаний в RFC 5545 .ics.", "desc_en": "Privacy-first zero-backend subscription tracker PWA with multi-currency FX, SVG analytics, billing calendar, and RFC 5545 .ics export.", "demo": "https://frizensqd.github.io/subwatch-local/", "repo": "https://github.com/FrizenSQD/subwatch-local", "lang": "TypeScript · PWA"}, {"name": "MIRAGE VPN", "tag_ru": "Open Source · Go + Android", "tag_en": "Open Source · Go + Android", "desc_ru": "Постквантовый (X25519 + ML-KEM-768) VPN-протокол с суб-16KB морфингом трафика, кооперативным desync и нативным Android-клиентом.", "desc_en": "Post-quantum (X25519 + ML-KEM-768) traffic-morphing VPN protocol with cooperative desync and native Android client.", "demo": null, "repo": "https://github.com/FrizenSQD/mirage-vpn", "lang": "Go · Cryptography"}, {"name": "ctxpack", "tag_ru": "Open Source · Python CLI", "tag_en": "Open Source · Python CLI", "desc_ru": "Упаковщик контекста репозиториев для AI-агентов и LLM с AST-сжатием, токен-чанкингом и автоматическим редактированием секретов.", "desc_en": "Repository context packer for AI coding agents & LLMs with AST skeleton compression, token chunking, and secret redaction.", "demo": null, "repo": "https://github.com/FrizenSQD/ctxpack", "lang": "Python · AST · AI"}, {"name": "tokencost-guard", "tag_ru": "Open Source · Go Proxy", "tag_en": "Open Source · Go Proxy", "desc_ru": "Zero-dependency Go reverse proxy для LLM с контролем бюджета, оценкой стоимости токенов и встроенным веб-дашбордом.", "desc_en": "Zero-dependency Go LLM reverse proxy enforcing token budgets with real-time cost estimator and embedded web dashboard.", "demo": null, "repo": "https://github.com/FrizenSQD/tokencost-guard", "lang": "Go · LLM FinOps"}, {"name": "envshield-audit", "tag_ru": "Open Source · Java 21 AppSec", "tag_en": "Open Source · Java 21 AppSec", "desc_ru": "CLI-инструмент поиска утечек секретов (энтропия Шеннона + SARIF 2.1.0), типизированной валидации .env и AES-256-GCM .env.vault.", "desc_en": "Zero-dependency Java 21 secret leak scanner (Shannon entropy + SARIF 2.1.0), typed .env validator, and AES-256-GCM .env.vault.", "demo": null, "repo": "https://github.com/FrizenSQD/envshield-audit", "lang": "Java 21 · AppSec"}], "copy": {"ru": {"title": "Тимур Тугарин · Full-Stack, AI & AppSec", "subtitle": "Инженерные веб-приложения, локальный RAG и AI Security, статический анализ кода, Telegram Mini Apps, Three.js / WebGL и open-source инструменты.", "meta": "TypeScript · React · Python (FastAPI) · Go · PostgreSQL · Three.js · OWASP", "all": "Все проекты", "authorProjects": "Проекты автора", "timur": "Тимур Тугарин · Инженерия и AI", "alexey": "Алексей Чернов · UI/UX и 3D", "openDemo": "Открыть демо", "ossHeading": "Open-Source и живые инструменты", "ossSub": "Публичные репозитории и автономные веб-приложения без бэкенда на GitHub.", "liveBtn": "Живое демо", "codeBtn": "Исходный код", "disclaimer": "Все веб-приложения работают локально в браузере на демонстрационных данных. Реальные платежи, заявки и персональные данные не отправляются.", "navAll": "Общая витрина", "navTimur": "Тимур Тугарин", "navAlexey": "Алексей Чернов", "navGithub": "GitHub", "countLabel": "интерактивных веб-демо"}, "en": {"title": "Timur Tugarin · Full-Stack, AI & AppSec", "subtitle": "Production-minded web apps, self-hosted RAG & AI Security, AppSec SAST tooling, Telegram Mini Apps, Three.js WebGL, and open-source systems.", "meta": "TypeScript · React · Python (FastAPI) · Go · PostgreSQL · Three.js · OWASP", "all": "All projects", "authorProjects": "Author projects", "timur": "Timur Tugarin · Engineering & AI", "alexey": "Alexey Chernov · UI/UX & 3D", "openDemo": "Launch live demo", "ossHeading": "Open-Source & Standalone Live Tools", "ossSub": "Public repositories and zero-backend web tools published on GitHub.", "liveBtn": "Live demo", "codeBtn": "Source code", "disclaimer": "Every web app runs locally in your browser using sample data. No real payments, leads, or personal data are transmitted.", "navAll": "All demos", "navTimur": "Timur Tugarin", "navAlexey": "Alexey Chernov", "navGithub": "GitHub", "countLabel": "interactive web demos"}}, "showOwnerFilter": false, "showOss": true};
     function getInitialLang() {
       const q = new URLSearchParams(location.search).get('lang');
       if (q === 'ru' || q === 'en') return q;
@@ -518,8 +525,14 @@
       } catch (_) {}
       return 'ru';
     }
+    function getInitialOwner() {
+      const o = new URLSearchParams(location.search).get('owner');
+      if (o === 'timur' || o === 'alexey') return o;
+      return 'all';
+    }
     let lang = getInitialLang();
-    let activeOwner = 'all';
+    let activeOwner = DATA.showOwnerFilter ? getInitialOwner() : 'all';
+    let filtersMounted = false;
 
     function setLang(next) {
       lang = next;
@@ -528,6 +541,43 @@
       url.searchParams.set('lang', next);
       history.replaceState(null, '', url.toString());
       render();
+    }
+
+    function setOwner(next) {
+      activeOwner = next;
+      const url = new URL(location.href);
+      if (next === 'all') url.searchParams.delete('owner');
+      else url.searchParams.set('owner', next);
+      history.replaceState(null, '', url.toString());
+      render();
+    }
+
+    function syncFilters(t) {
+      const filterRow = document.getElementById('filter-row');
+      if (!DATA.showOwnerFilter || !filterRow) return;
+      const timurCount = DATA.apps.filter(a => a.owner === 'timur').length;
+      const alexeyCount = DATA.apps.filter(a => a.owner === 'alexey').length;
+      const options = [
+        ['all', `${t.all} (${DATA.apps.length})`],
+        ['timur', `${t.timur} (${timurCount})`],
+        ['alexey', `${t.alexey} (${alexeyCount})`],
+      ];
+      if (!filtersMounted) {
+        filterRow.innerHTML = options.map(([val, label]) =>
+          `<button type="button" class="filter-btn" data-owner="${val}" aria-pressed="${activeOwner === val}">${label}</button>`
+        ).join('');
+        filterRow.querySelectorAll('.filter-btn').forEach(btn => {
+          btn.addEventListener('click', () => setOwner(btn.dataset.owner));
+        });
+        filtersMounted = true;
+      }
+      filterRow.querySelectorAll('.filter-btn').forEach((btn, idx) => {
+        const [val, label] = options[idx];
+        btn.textContent = label;
+        const isActive = activeOwner === val;
+        btn.classList.toggle('active', isActive);
+        btn.setAttribute('aria-pressed', String(isActive));
+      });
     }
 
     function render() {
@@ -550,24 +600,10 @@
 
       const visibleApps = DATA.apps.filter(a => activeOwner === 'all' || a.owner === activeOwner);
       document.getElementById('hero-count').textContent = `${visibleApps.length} ${t.countLabel}`;
-
-      if (DATA.showOwnerFilter) {
-        const filterRow = document.getElementById('filter-row');
-        const options = [
-          ['all', `${t.all} (${DATA.apps.length})`],
-          ['timur', `${t.timur} (5)`],
-          ['alexey', `${t.alexey} (3)`],
-        ];
-        filterRow.innerHTML = options.map(([val, label]) =>
-          `<button type="button" class="filter-btn ${activeOwner === val ? 'active' : ''}" data-owner="${val}">${label}</button>`
-        ).join('');
-        filterRow.querySelectorAll('.filter-btn').forEach(btn => {
-          btn.addEventListener('click', () => { activeOwner = btn.dataset.owner; render(); });
-        });
-      }
+      syncFilters(t);
 
       const grid = document.getElementById('cards-grid');
-      grid.innerHTML = visibleApps.map(a => {
+      grid.innerHTML = visibleApps.map((a, idx) => {
         const tag = lang === 'en' ? a.tag_en : a.tag_ru;
         const copy = lang === 'en' ? a.copy_en : a.copy_ru;
         const highs = lang === 'en' ? a.highlights_en : a.highlights_ru;
@@ -576,10 +612,11 @@
         const ownerBadge = DATA.showOwnerFilter
           ? `<span class="owner-pill">${a.owner === 'timur' ? (lang === 'en' ? 'Timur T.' : 'Тимур Т.') : (lang === 'en' ? 'Alexey C.' : 'Алексей Ч.')}</span>`
           : '';
+        const imgAttrs = idx === 0 ? 'fetchpriority="high" loading="eager"' : 'loading="lazy"';
         return `
           <a class="card" href="${DATA.prefix}${a.slug}/?lang=${lang}">
             <div class="thumb">
-              <img src="${cover}" onerror="this.onerror=null;this.src='${fallback}'" alt="${a.title}" loading="lazy">
+              <img src="${cover}" width="1600" height="1200" ${imgAttrs} onerror="this.onerror=null;this.src='${fallback}'" alt="${a.title}">
             </div>
             <div class="card-body">
               <div class="card-head">

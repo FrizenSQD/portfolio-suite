@@ -449,8 +449,15 @@
       .oss-grid { grid-template-columns: 1fr; }
     }
     @media (max-width: 560px) {
-      .card-body { padding: 18px 18px 20px; }
-      .card h2 { font-size: 22px; }
+      .topbar-inner { min-height: 52px; padding: 6px 0; }
+      .hero { padding: 20px 0 16px; }
+      h1 { font-size: 26px; line-height: 1.08; }
+      .hero-sub { margin-top: 8px; font-size: 14px; line-height: 1.45; }
+      .hero-meta { display: none; }
+      .controls { padding: 14px 0 4px; }
+      .grid { padding: 12px 0 40px; gap: 18px; }
+      .card-body { padding: 16px 16px 18px; }
+      .card h2 { font-size: 21px; }
     }
   </style>
 </head>
@@ -462,7 +469,7 @@
         <span id="brand-name">Алексей Чернов</span>
       </a>
       <div class="top-actions">
-        <a class="nav-link" href="#projects" data-i18n="all">Все проекты</a>
+        <a class="nav-link" href="#projects" data-i18n="authorProjects">Проекты автора</a><a class="nav-link" href="../" data-i18n="navAll">Общая витрина</a>
         <div class="lang-toggle" role="group" aria-label="Language">
           <button type="button" class="lang-btn active" data-lang="ru">RU</button>
           <button type="button" class="lang-btn" data-lang="en">EN</button>
@@ -508,7 +515,7 @@
   </footer>
 
   <script>
-    const DATA = {"mode": "alexey", "prefix": "../", "apps": [{"slug": "vela-living", "owner": "alexey", "category": "ui3d", "accent": "#1E4B8C", "bg": "#F7F8FA", "dark": false, "title": "Vela Living", "tag_ru": "UI/UX и 3D-шоурум мебели", "tag_en": "UI/UX & 3D Furniture Showroom", "copy_ru": "Интернет-магазин мебели с 3D-шоурумом: 3 сценария света (5600K / 3400K / 2700K), живая смена PBR-материалов, 3D-линейки, конструктор комнаты −8% и печатная смета.", "copy_en": "Editorial furniture store with a Three.js 3D showroom: 3 lighting scenes (5600K/3400K/2700K), live PBR material swaps, 3D dimension rulers, room bundler, and spec sheet.", "stack": ["UI/UX", "React", "TypeScript", "Three.js PBR"], "highlights_ru": ["3 световых сценария в 3D", "Смена PBR-текстур + SKU", "Конструктор комнаты и смета"], "highlights_en": ["3 real-time 3D lighting scenes", "Live PBR swatches & SKU pricing", "Room bundle builder & spec PDF"]}, {"slug": "kinetik-pay", "owner": "alexey", "category": "fintech", "accent": "#1D4ED8", "bg": "#F7F7F5", "dark": false, "title": "Kinetik Pay", "tag_ru": "Fintech UI и Дизайн-система", "tag_en": "Fintech UI & Live Design System", "copy_ru": "Корпоративный финтех-кабинет с 3D Tilt-картой, FX-конвертером и живой вкладкой Design System: меняйте палитру, радиусы и плотность всего UI и экспортируйте токены.", "copy_en": "Swiss-minimalist fintech dashboard featuring a 3D tilt corporate card, live FX converter, and an interactive Design System tab that re-themes the entire app and exports CSS/JSON tokens.", "stack": ["UI/UX", "Design System", "React", "Recharts"], "highlights_ru": ["3D Tilt-карта + FX-переводы", "Живой редактор токенов UI", "WCAG-контраст + экспорт CSS/JSON"], "highlights_en": ["3D tilt card + live FX transfers", "Live Design System theme tokens", "WCAG contrast + CSS/JSON export"]}, {"slug": "forma-arch", "owner": "alexey", "category": "editorial", "accent": "#8C6239", "bg": "#F4F1EC", "dark": false, "title": "Forma Arch", "tag_ru": "Архитектурный редакционный сайт", "tag_en": "Architectural Editorial Website", "copy_ru": "Сайт архитектурного бюро: шторка «До / После реновации», переключение атмосферы День/Вечер, чертёжный план 148 м² со слоями света и калькулятор брифа.", "copy_en": "Editorial architecture studio showcase with a pixel-aligned Before/After renovation slider, Day/Evening light toggle, interactive 148 m² SVG floorplan, and brief estimator.", "stack": ["Editorial UI", "Art Direction", "React", "SVG Blueprint"], "highlights_ru": ["Шторка «До / После реновации»", "Чертёжный план 148 м² + свет", "Калькулятор и бриф .md"], "highlights_en": ["Before / After renovation slider", "Interactive 148 m² floorplan", "Project estimator & .md brief"]}], "oss": [], "copy": {"ru": {"title": "Алексей Чернов · UI/UX, 3D-шоурумы и дизайн-системы", "subtitle": "Интерактивные интерфейсы для e-commerce, финтех-SaaS и архитектурных брендов: 3D-визуализация материалов, живые дизайн-системы с токенами и редакционная типографика.", "meta": "UI/UX Design · Design Systems · E-commerce · Three.js 3D · Editorial Web", "all": "Все проекты", "timur": "Тимур Тугарин · Инженерия и AI", "alexey": "Алексей Чернов · UI/UX и 3D", "openDemo": "Открыть демо", "ossHeading": "Open-Source и живые инструменты", "ossSub": "Публичные репозитории и автономные веб-приложения без бэкенда на GitHub.", "liveBtn": "Живое демо", "codeBtn": "Исходный код", "disclaimer": "Все веб-приложения работают локально в браузере на демонстрационных данных. Реальные платежи, заявки и персональные данные не отправляются.", "navAll": "Общая витрина", "navTimur": "Тимур Тугарин", "navAlexey": "Алексей Чернов", "navGithub": "GitHub", "countLabel": "интерактивных веб-демо"}, "en": {"title": "Alexey Chernov · UI/UX, 3D Showrooms & Design Systems", "subtitle": "Interactive interfaces for e-commerce, fintech SaaS, and architecture brands: real-time 3D material showrooms, live token design systems, and editorial typography.", "meta": "UI/UX Design · Design Systems · E-commerce · Three.js 3D · Editorial Web", "all": "All projects", "timur": "Timur Tugarin · Engineering & AI", "alexey": "Alexey Chernov · UI/UX & 3D", "openDemo": "Launch live demo", "ossHeading": "Open-Source & Standalone Live Tools", "ossSub": "Public repositories and zero-backend web tools published on GitHub.", "liveBtn": "Live demo", "codeBtn": "Source code", "disclaimer": "Every web app runs locally in your browser using sample data. No real payments, leads, or personal data are transmitted.", "navAll": "All demos", "navTimur": "Timur Tugarin", "navAlexey": "Alexey Chernov", "navGithub": "GitHub", "countLabel": "interactive web demos"}}, "showOwnerFilter": false, "showOss": false};
+    const DATA = {"mode": "alexey", "prefix": "../", "apps": [{"slug": "vela-living", "owner": "alexey", "category": "ui3d", "accent": "#1E4B8C", "bg": "#F7F8FA", "dark": false, "title": "Vela Living", "tag_ru": "UI/UX и 3D-шоурум мебели", "tag_en": "UI/UX & 3D Furniture Showroom", "copy_ru": "Интернет-магазин мебели с 3D-шоурумом: 3 сценария света (5600K / 3400K / 2700K), живая смена PBR-материалов, 3D-линейки, конструктор комнаты −8% и печатная смета.", "copy_en": "Editorial furniture store with a Three.js 3D showroom: 3 lighting scenes (5600K/3400K/2700K), live PBR material swaps, 3D dimension rulers, room bundler, and spec sheet.", "stack": ["UI/UX", "React", "TypeScript", "Three.js PBR"], "highlights_ru": ["3 световых сценария в 3D", "Смена PBR-текстур + SKU", "Конструктор комнаты и смета"], "highlights_en": ["3 real-time 3D lighting scenes", "Live PBR swatches & SKU pricing", "Room bundle builder & spec PDF"]}, {"slug": "kinetik-pay", "owner": "alexey", "category": "fintech", "accent": "#1D4ED8", "bg": "#F7F7F5", "dark": false, "title": "Kinetik Pay", "tag_ru": "Fintech UI и Дизайн-система", "tag_en": "Fintech UI & Live Design System", "copy_ru": "Корпоративный финтех-кабинет с 3D Tilt-картой, FX-конвертером и живой вкладкой Design System: меняйте палитру, радиусы и плотность всего UI и экспортируйте токены.", "copy_en": "Swiss-minimalist fintech dashboard featuring a 3D tilt corporate card, live FX converter, and an interactive Design System tab that re-themes the entire app and exports CSS/JSON tokens.", "stack": ["UI/UX", "Design System", "React", "Recharts"], "highlights_ru": ["3D Tilt-карта + FX-переводы", "Живой редактор токенов UI", "WCAG-контраст + экспорт CSS/JSON"], "highlights_en": ["3D tilt card + live FX transfers", "Live Design System theme tokens", "WCAG contrast + CSS/JSON export"]}, {"slug": "forma-arch", "owner": "alexey", "category": "editorial", "accent": "#8C6239", "bg": "#F4F1EC", "dark": false, "title": "Forma Arch", "tag_ru": "Архитектурный редакционный сайт", "tag_en": "Architectural Editorial Website", "copy_ru": "Сайт архитектурного бюро: шторка «До / После реновации», переключение атмосферы День/Вечер, чертёжный план 148 м² со слоями света и калькулятор брифа.", "copy_en": "Editorial architecture studio showcase with a pixel-aligned Before/After renovation slider, Day/Evening light toggle, interactive 148 m² SVG floorplan, and brief estimator.", "stack": ["Editorial UI", "Art Direction", "React", "SVG Blueprint"], "highlights_ru": ["Шторка «До / После реновации»", "Чертёжный план 148 м² + свет", "Калькулятор и бриф .md"], "highlights_en": ["Before / After renovation slider", "Interactive 148 m² floorplan", "Project estimator & .md brief"]}], "oss": [], "copy": {"ru": {"title": "Алексей Чернов · UI/UX, 3D-шоурумы и дизайн-системы", "subtitle": "Интерактивные интерфейсы для e-commerce, финтех-SaaS и архитектурных брендов: 3D-визуализация материалов, живые дизайн-системы с токенами и редакционная типографика.", "meta": "UI/UX Design · Design Systems · E-commerce · Three.js 3D · Editorial Web", "all": "Все проекты", "authorProjects": "Проекты автора", "timur": "Тимур Тугарин · Инженерия и AI", "alexey": "Алексей Чернов · UI/UX и 3D", "openDemo": "Открыть демо", "ossHeading": "Open-Source и живые инструменты", "ossSub": "Публичные репозитории и автономные веб-приложения без бэкенда на GitHub.", "liveBtn": "Живое демо", "codeBtn": "Исходный код", "disclaimer": "Все веб-приложения работают локально в браузере на демонстрационных данных. Реальные платежи, заявки и персональные данные не отправляются.", "navAll": "Общая витрина", "navTimur": "Тимур Тугарин", "navAlexey": "Алексей Чернов", "navGithub": "GitHub", "countLabel": "интерактивных веб-демо"}, "en": {"title": "Alexey Chernov · UI/UX, 3D Showrooms & Design Systems", "subtitle": "Interactive interfaces for e-commerce, fintech SaaS, and architecture brands: real-time 3D material showrooms, live token design systems, and editorial typography.", "meta": "UI/UX Design · Design Systems · E-commerce · Three.js 3D · Editorial Web", "all": "All projects", "authorProjects": "Author projects", "timur": "Timur Tugarin · Engineering & AI", "alexey": "Alexey Chernov · UI/UX & 3D", "openDemo": "Launch live demo", "ossHeading": "Open-Source & Standalone Live Tools", "ossSub": "Public repositories and zero-backend web tools published on GitHub.", "liveBtn": "Live demo", "codeBtn": "Source code", "disclaimer": "Every web app runs locally in your browser using sample data. No real payments, leads, or personal data are transmitted.", "navAll": "All demos", "navTimur": "Timur Tugarin", "navAlexey": "Alexey Chernov", "navGithub": "GitHub", "countLabel": "interactive web demos"}}, "showOwnerFilter": false, "showOss": false};
     function getInitialLang() {
       const q = new URLSearchParams(location.search).get('lang');
       if (q === 'ru' || q === 'en') return q;
@@ -518,8 +525,14 @@
       } catch (_) {}
       return 'ru';
     }
+    function getInitialOwner() {
+      const o = new URLSearchParams(location.search).get('owner');
+      if (o === 'timur' || o === 'alexey') return o;
+      return 'all';
+    }
     let lang = getInitialLang();
-    let activeOwner = 'all';
+    let activeOwner = DATA.showOwnerFilter ? getInitialOwner() : 'all';
+    let filtersMounted = false;
 
     function setLang(next) {
       lang = next;
@@ -528,6 +541,43 @@
       url.searchParams.set('lang', next);
       history.replaceState(null, '', url.toString());
       render();
+    }
+
+    function setOwner(next) {
+      activeOwner = next;
+      const url = new URL(location.href);
+      if (next === 'all') url.searchParams.delete('owner');
+      else url.searchParams.set('owner', next);
+      history.replaceState(null, '', url.toString());
+      render();
+    }
+
+    function syncFilters(t) {
+      const filterRow = document.getElementById('filter-row');
+      if (!DATA.showOwnerFilter || !filterRow) return;
+      const timurCount = DATA.apps.filter(a => a.owner === 'timur').length;
+      const alexeyCount = DATA.apps.filter(a => a.owner === 'alexey').length;
+      const options = [
+        ['all', `${t.all} (${DATA.apps.length})`],
+        ['timur', `${t.timur} (${timurCount})`],
+        ['alexey', `${t.alexey} (${alexeyCount})`],
+      ];
+      if (!filtersMounted) {
+        filterRow.innerHTML = options.map(([val, label]) =>
+          `<button type="button" class="filter-btn" data-owner="${val}" aria-pressed="${activeOwner === val}">${label}</button>`
+        ).join('');
+        filterRow.querySelectorAll('.filter-btn').forEach(btn => {
+          btn.addEventListener('click', () => setOwner(btn.dataset.owner));
+        });
+        filtersMounted = true;
+      }
+      filterRow.querySelectorAll('.filter-btn').forEach((btn, idx) => {
+        const [val, label] = options[idx];
+        btn.textContent = label;
+        const isActive = activeOwner === val;
+        btn.classList.toggle('active', isActive);
+        btn.setAttribute('aria-pressed', String(isActive));
+      });
     }
 
     function render() {
@@ -550,24 +600,10 @@
 
       const visibleApps = DATA.apps.filter(a => activeOwner === 'all' || a.owner === activeOwner);
       document.getElementById('hero-count').textContent = `${visibleApps.length} ${t.countLabel}`;
-
-      if (DATA.showOwnerFilter) {
-        const filterRow = document.getElementById('filter-row');
-        const options = [
-          ['all', `${t.all} (${DATA.apps.length})`],
-          ['timur', `${t.timur} (5)`],
-          ['alexey', `${t.alexey} (3)`],
-        ];
-        filterRow.innerHTML = options.map(([val, label]) =>
-          `<button type="button" class="filter-btn ${activeOwner === val ? 'active' : ''}" data-owner="${val}">${label}</button>`
-        ).join('');
-        filterRow.querySelectorAll('.filter-btn').forEach(btn => {
-          btn.addEventListener('click', () => { activeOwner = btn.dataset.owner; render(); });
-        });
-      }
+      syncFilters(t);
 
       const grid = document.getElementById('cards-grid');
-      grid.innerHTML = visibleApps.map(a => {
+      grid.innerHTML = visibleApps.map((a, idx) => {
         const tag = lang === 'en' ? a.tag_en : a.tag_ru;
         const copy = lang === 'en' ? a.copy_en : a.copy_ru;
         const highs = lang === 'en' ? a.highlights_en : a.highlights_ru;
@@ -576,10 +612,11 @@
         const ownerBadge = DATA.showOwnerFilter
           ? `<span class="owner-pill">${a.owner === 'timur' ? (lang === 'en' ? 'Timur T.' : 'Тимур Т.') : (lang === 'en' ? 'Alexey C.' : 'Алексей Ч.')}</span>`
           : '';
+        const imgAttrs = idx === 0 ? 'fetchpriority="high" loading="eager"' : 'loading="lazy"';
         return `
           <a class="card" href="${DATA.prefix}${a.slug}/?lang=${lang}">
             <div class="thumb">
-              <img src="${cover}" onerror="this.onerror=null;this.src='${fallback}'" alt="${a.title}" loading="lazy">
+              <img src="${cover}" width="1600" height="1200" ${imgAttrs} onerror="this.onerror=null;this.src='${fallback}'" alt="${a.title}">
             </div>
             <div class="card-body">
               <div class="card-head">
