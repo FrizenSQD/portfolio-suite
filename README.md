@@ -3,7 +3,7 @@
 Bilingual (`RU / EN`) interactive web applications published via GitHub Pages.
 
 ## Live Portals
-- **All 8 demos:** https://frizensqd.github.io/portfolio-suite/
+- **All 10 demos:** https://frizensqd.github.io/portfolio-suite/
 - **Timur Tugarin (Full-Stack, AI & AppSec):** https://frizensqd.github.io/portfolio-suite/timur/
 - **Alexey Chernov (UI/UX, 3D & Design Systems):** https://frizensqd.github.io/portfolio-suite/alexey/
 
@@ -18,6 +18,8 @@ Bilingual (`RU / EN`) interactive web applications published via GitHub Pages.
 | Vela Living | Alexey Chernov | https://frizensqd.github.io/portfolio-suite/vela-living/ |
 | Kinetik Pay | Alexey Chernov | https://frizensqd.github.io/portfolio-suite/kinetik-pay/ |
 | Forma Arch | Alexey Chernov | https://frizensqd.github.io/portfolio-suite/forma-arch/ |
+| SheetLens | Timur Tugarin | https://frizensqd.github.io/portfolio-suite/sheet-lens/ |
+| Poster Lab | Alexey Chernov | https://frizensqd.github.io/portfolio-suite/poster-lab/ |
 
 ## Standalone Open-Source Live Demos
 - **AmpWave 26:** https://frizensqd.github.io/ampwave-26/ ([source](https://github.com/FrizenSQD/ampwave-26))

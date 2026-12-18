@@ -1,0 +1,27 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Poster Lab · Studio</title>
+<style>
+*{box-sizing:border-box}body{background:#e8e7e4;margin:0;color:#171719;font:15px Arial}header{display:flex;align-items:center;padding:21px 5vw;background:#faf9f5;border-bottom:1px solid #d2d1ce;gap:14px}b{font-size:25px;letter-spacing:-1.5px}a{margin-left:auto;color:inherit}main{display:grid;grid-template-columns:330px 1fr;gap:5vw;margin:35px auto;width:90%;max-width:1180px}aside{background:#faf9f5;padding:26px;border-radius:20px;align-self:start}h1{font-size:29px;letter-spacing:-1.3px;margin:0 0 25px}label{display:block;color:#57575e;font-size:13px;font-weight:bold;margin:17px 0 7px}input,select,button{width:100%;border:1px solid #cecdca;border-radius:9px;padding:12px;background:white;font:16px Arial;color:inherit}button{cursor:pointer}button:hover{outline:2px solid #987bff}#save{background:#201c27;color:white;margin-top:12px;font-weight:bold}nav{display:flex;gap:10px}nav button{border:3px solid white;box-shadow:0 0 0 1px #ccc;height:40px}nav button.on{box-shadow:0 0 0 2px #111}section{text-align:center;min-width:0}canvas{width:100%;max-width:min(550px,60vh);box-shadow:0 18px 34px #342f3921;display:block;margin:auto}small{display:block;margin:17px 0;font:12px monospace;letter-spacing:1px}#mix{margin-top:24px}@media(max-width:720px){main{grid-template-columns:1fr;margin:18px auto;gap:5px}section{grid-row:1}canvas{max-width:290px}aside{padding:18px}header{padding:12px 5vw}}
+</style>
+<header><b>✳ Poster Lab</b> / 01 <a id="lang"></a></header><main><aside><h1 id="h"></h1><label for="name" id="n"></label><input id="name" maxlength="32" value="ORBIT"><label for="date" id="d"></label><input id="date" maxlength="38" value="24.08  /  19:30"><label for="place" id="p"></label><input id="place" maxlength="42" value="HALL 04   •   ST. PETERSBURG"><label for="style" id="s"></label><select id="style"></select><label id="c"></label><nav id="pal"></nav><button id="mix"></button><button id="save"></button></aside><section><canvas width="1200" height="1500" id="art"></canvas><small>1200 × 1500 PX &nbsp; / &nbsp; PNG &nbsp; / &nbsp; 4:5</small></section></main>
+<script>
+const $=i=>document.getElementById(i),en=new URLSearchParams(location.search).get('lang')==='en',l=(r,e)=>en?e:r
+$('lang').href=en?'?lang=ru':'?lang=en'
+Object.entries({lang:en?'RU':'EN',h:l('Афиша события','Event poster'),n:l('Название','Title'),d:l('Дата и время','Date and time'),p:l('Место','Venue'),s:l('Композиция','Composition'),c:l('Палитра','Palette'),mix:l('↻  Вариант графики','↻  Remix artwork'),save:l('↓  Скачать PNG','↓  Download PNG')}).forEach(([k,v])=>$(k).textContent=v)
+l(['Орбиты','Волны','Модульная сетка'],['Orbits','Waves','Modular grid']).forEach(v=>$('style').add(new Option(v,v)))
+let colors=[['#241742','#fe6039','#e2cdff'],['#dcff61','#243ddd','#10142b'],['#fff2dc','#ed3071','#712529'],['#123f3c','#e7fa91','#f6edda']],choice=0,seed=0
+colors.forEach(([a,b],i)=>{let btn=document.createElement('button');btn.style.background='linear-gradient(120deg,'+a+' 52%,'+b+' 52%)';btn.setAttribute('aria-label',l('Палитра ','Palette ')+(i+1));btn.onclick=()=>{choice=i;draw()};$('pal').append(btn)})
+const ctx=$('art').getContext('2d')
+function draw(){
+ Array.from($('pal').children).forEach((el,i)=>el.className=choice===i?'on':'')
+ const [bg,ink,fg]=colors[choice],t=ctx; t.fillStyle=bg;t.fillRect(0,0,1200,1500)
+ function text(str,x,y,size,color=fg){t.font='900 '+size+'px Arial';t.fillStyle=color;t.fillText(str,x,y,1070)}
+ text('PL   /   GRAPHIC SERIES                                    N° '+String(seed+1).padStart(2,'0'),66,90,35)
+ t.save();t.translate(600,816);t.rotate(seed*.23)
+ let mode=$('style').selectedIndex
+ if(mode===0){for(let i=0;i<32;i++){let f=i/31;t.beginPath();t.ellipse(145*Math.cos(f*4),100*Math.sin(f*5),430,125+seed%5*10,f*2.7,0,Math.PI*2);t.strokeStyle=i%6===0?fg:ink;t.lineWidth=i%6?12:5;t.stroke()}}
+ if(mode===1){for(let i=0;i<27;i++){t.beginPath();for(let x=-900;x<900;x+=4)t.lineTo(x,Math.sin(x/155+i*.14)*175+i*20-260);t.lineWidth=12;t.strokeStyle=i%5?ink:fg;t.stroke()}}
+ if(mode===2){for(let i=0;i<36;i++){t.save();t.translate(i%6*150-375,Math.floor(i/6)*150-375);t.rotate((i*3+Math.floor(i/6)+seed)*Math.PI/2);t.fillStyle=i%3?ink:fg;t.beginPath();t.arc(-73,-73,146,0,Math.PI/2);t.lineTo(-73,-73);t.fill();t.restore()}}
+ t.restore();text($('name').value.toUpperCase(),48,353,294);t.fillStyle=fg;t.fillRect(66,1320,1068,4);text($('date').value,66,1402,60);text($('place').value,66,1460,33)
+}
+$('mix').onclick=()=>{seed=(seed+1)%24;draw()};document.oninput=draw;$('save').onclick=()=>{let a=document.createElement('a');a.download='poster.png';a.href=$('art').toDataURL();a.click()};draw()
+</script></html>
