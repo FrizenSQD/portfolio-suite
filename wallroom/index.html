@@ -1,0 +1,57 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Wallroom</title><link rel="stylesheet" href="../fonts/fonts.css">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f8f6f1;color:#322d26;font:15px Manrope,Arial,sans-serif}header,main{max-width:1550px;margin:auto;padding:0 4vw}header{display:flex;align-items:center;gap:22px;height:94px}header b{font:normal 40px Georgia;letter-spacing:-2px}header span,small{font-size:11px;text-transform:uppercase;letter-spacing:1.6px;font-weight:700;color:#685d53}header a{margin-left:auto;color:inherit}main{display:grid;grid-template-columns:1fr 315px;gap:4vw}section{min-width:0}canvas{width:100%;display:block;background:#d7c5ad;touch-action:none;cursor:grab}h1{font:normal clamp(31px,3vw,49px)/1.1 Georgia;letter-spacing:-1.8px;margin:6px 0 18px}aside>div{border-top:1px solid #d6cfc3;padding:15px 0}label{display:flex;justify-content:space-between;font-size:14px;font-weight:700;margin-bottom:12px}nav{display:flex;gap:10px}button{background:none;color:inherit;border:1px solid #c7bfb1;border-radius:4px;padding:10px;cursor:pointer;font:inherit}button.selected{outline:2px solid #403a30;outline-offset:3px}button:hover{border-color:#282517}#series button{flex:1;padding:0;overflow:hidden}img{width:100%;display:block}#walls button,#frames button{width:33px;height:33px;border-radius:50%}#size{width:100%;accent-color:#42382f}#save{background:#302d24;color:white;flex:1;border:0;padding:15px;font-weight:700}#reset{font-size:21px;padding:8px 18px}footer{display:flex;justify-content:space-between;padding:18px 0;gap:15px;font-size:13px;color:#686050}#caption{font-weight:bold}p{font-size:12px;color:#6b6257;line-height:1.6}canvas:focus-visible{outline:3px solid #614d30}
+@media(max-width:850px){main{grid-template-columns:1fr;gap:5px}header{height:63px}header b{font-size:31px}header span{font-size:9px}aside{display:grid;grid-template-columns:1fr 1fr;column-gap:21px}aside>*{grid-column:span 2}aside>div:nth-of-type(2),aside>div:nth-of-type(3){grid-column:span 1}aside>div{padding:10px 0}#series button{max-width:78px}#walls button,#frames button{width:25px;height:25px}nav{gap:7px}footer{font-size:11px;padding:12px 0}h1{margin-bottom:10px}aside>small{display:none}label{font-size:12px}#save{padding:12px}}@media(max-width:450px){header span{display:none}#walls button{width:22px;height:22px}#walls{gap:6px}}
+</style>
+<header><b>Wallroom.</b><span id="tag"></span><a id="lang"></a></header>
+<main><section><canvas tabindex="0" id="room" width="1600" height="1200"></canvas><footer><span id="caption"></span><span id="hint"></span></footer></section><aside><small id="seriesname"></small><h1 id="heading"></h1><div><label id="l1"></label><nav id="series"></nav></div><div><label id="l2"></label><nav id="walls"></nav></div><div><label id="l3"></label><nav id="frames"></nav></div><div><label for="size"><span id="l4"></span><output id="dims"></output></label><input id="size" type="range" min="30" max="90" value="70" step="5"></div><nav><button id="reset">↺</button><button id="save"></button></nav><p id="note"></p></aside></main>
+<script>
+const $=id=>document.getElementById(id),en=new URLSearchParams(location.search).get('lang')==='en',l=(r,e)=>en?e:r,C=$('room'),g=C.getContext('2d')
+document.documentElement.lang=en?'en':'ru'
+const texts={lang:en?'RU':'EN',tag:l('Примерочная искусства','Art fitting room'),heading:l('Своя галерея','Your gallery'),seriesname:l('Коллекция 01 / Студия','Collection 01 / Studio'),l1:l('Принт','Art print'),l2:l('Цвет стены','Wall tone'),l3:l('Рама','Frame'),l4:l('Размер принта','Print size'),save:l('Скачать интерьер ↓','Download room ↓'),hint:l('Перетащите раму или используйте стрелки','Drag the frame or use arrow keys'),note:l('Масштаб условный. Скачивается только вид комнаты в PNG, 1600 × 1200 пикселей.','Approximate scale. Save the room scene as a 1600 × 1200 PNG.')}
+for(let [k,v] of Object.entries(texts))$(k).textContent=v
+$('lang').href=en?'?lang=ru':'?lang=en';$('reset').title=l('Сбросить','Reset');C.setAttribute('aria-label',texts.hint)
+const walls=['#dad0ba','#a6b0a3','#cc9884','#b1bec8','#544e48'],frames=['#38251b','#bd9260','#ede4d3','#161a1b'],titles=l(['Терракота','Прилив','Траектория','Север'],['Terracotta','Tide','Orbit','North'])
+let state={series:0,walls:0,frames:0},x=790,y=376,drag=null
+function rect(c,x,y,w,h,r=0){g.fillStyle=c;g.beginPath();g.roundRect(x,y,w,h,r);g.fill()}
+function ellipse(c,x,y,a,b){g.fillStyle=c;g.beginPath();g.ellipse(x,y,a,b,0,0,Math.PI*2);g.fill()}
+function grad(x,y,u,v,...colors){let a=g.createLinearGradient(x,y,u,v);colors.forEach((s,i)=>a.addColorStop(i/(colors.length-1),s));return a}
+function shadow(blur=0,dx=0,dy=0,c='#3a271b66'){g.shadowColor=c;g.shadowBlur=blur;g.shadowOffsetX=dx;g.shadowOffsetY=dy}
+function poster(n){
+ g.save();g.beginPath();g.rect(0,0,400,500);g.clip();rect(['#f8ebd3','#ffefcc','#262735','#f1e7d4'][n],0,0,400,500)
+ if(n===0){ellipse('#e95729',225,182,143,143);rect('#283430',48,250,134,300,67);rect('#242d2b',48,340,134,180);rect('#b64325',213,174,90,375,45);rect('#b64325',213,250,90,300);ellipse('#f8ebd3',176,280,58,58);ellipse('#25332e',176,280,25,25)}
+ if(n===1){ellipse('#ef854e',118,147,73,73);for(let i=0;i<17;i++){g.beginPath();g.moveTo(-20,198+i*17);g.bezierCurveTo(170,405+i*4,230,107+i*17,430,200+i*17);g.lineTo(420,520);g.lineTo(-20,520);g.fillStyle=i%2?'#f7dab0':'#194da0';g.fill()}}
+ if(n===2){g.translate(200,250);for(let i=0;i<23;i++){g.rotate(.15);g.strokeStyle=i%3?'#f3d9ae':'#ff6234';g.lineWidth=3;g.beginPath();g.ellipse(0,0,174,57,0,0,Math.PI*2);g.stroke()}}
+ if(n===3){for(let i=0;i<5;i++){g.beginPath();g.moveTo(-80,450+i*40);g.lineTo(140+i*58,40+i*72);g.lineTo(550,530);g.lineTo(-80,530);g.fillStyle=['#a6bab8','#506b72','#234442','#c27c3e','#273438'][i];g.fill()}}
+ g.restore()
+}
+const grain=document.createElement('canvas');grain.width=grain.height=220;let gg=grain.getContext('2d'),seed=1;function rnd(){seed=(seed*16807)%2147483647;return seed/2147483647}
+for(let i=0;i<40000;i++){gg.fillStyle=rnd()>.5?'#fff':'#000';gg.fillRect(rnd()*220,rnd()*220,1.3,1.3)}
+function draw(){
+ const w=+$('size').value*5,h=w*1.25,b=w*.1; x=Math.max(340+w*.62,Math.min(1260-w*.62,x));y=Math.max(h*.61+30,Math.min(725-h*.61,y))
+ rect(walls[state.walls],0,0,1600,1200);rect(grad(0,0,1590,400,'#50331a2b','#fffaf014','#fff3d858'),0,0,1600,1040)
+ g.save();g.filter='blur(18px)';g.transform(1,0,-.52,1,0,0);for(let i=0;i<4;i++)rect('#fff4cd42',1100+i*210,-20,188,1090);g.restore()
+ rect('#b9a98e',0,1010,1600,55);rect(grad(0,1064,0,1200,'#8e684c','#cca483'),0,1064,1600,140)
+ for(let i=-5;i<6;i++)rect('#5a361f33',800+i*196,1064,3,155)
+ ellipse('#d7c6ad',792,1210,712,122)
+ shadow(35,-14,23);rect(frames[state.frames],x-w/2-b,y-h/2-b,w+2*b,h+2*b);shadow()
+ rect('#fff8e9',x-w/2-b+12,y-h/2-b+12,w+2*b-24,h+2*b-24);g.save();g.translate(x-w/2,y-h/2);g.scale(w/400,w/400);poster(state.series);g.restore()
+ shadow(30,-15,20);rect('#5c452e',214,867,240,20,7);shadow();rect('#644833',255,872,17,230);rect('#644833',396,872,17,230)
+ rect('#4e3827',278,668,13,200);rect('#4e3827',230,853,112,14,7);shadow(30,0,5,'#fff5b4ab');rect(grad(155,610,415,610,'#b9996c','#fff0bc','#e6c187'),151,567,267,154,[150,150,9,9]);shadow()
+ for(let i=0;i<7;i++){g.save();g.translate(1328,862);g.rotate(-.63+i*.21);rect('#314230',-2,-280,4,300);ellipse(i%2?'#516141':'#354b3c',0,-275-rndFixed(i),25,110);g.restore()}
+ shadow(19,-8,15);rect(grad(1240,880,1430,880,'#835237','#bc7c55','#e3ad7e'),1225,830,206,270,[6,6,75,75]);shadow()
+ rect('#41352c',448,990,24,136);rect('#41352c',1108,990,24,136)
+ shadow(26,-15,20);rect(grad(480,760,480,1030,'#eae2d4','#b2a793'),410,748,760,278,75);shadow()
+ for(let i=0;i<2;i++){shadow(14,-6,9);rect(grad(490,740,490,915,'#faf4e9','#d5c7b2'),462+i*333,736,326,192,42);shadow()}
+ rect(grad(410,890,410,1060,'#fff6e3','#cfc0aa'),416,895,748,154,46)
+ for(let xx of [376,1087]){shadow(15,-9,4);rect(grad(xx,860,xx+114,860,'#c7b69d','#e9dfce'),xx,826,122,218,49);shadow()}
+ g.save();g.translate(570,836);g.rotate(-.21);shadow(17,-8,10);rect('#ab5939',-78,-78,154,154,22);g.restore()
+ g.globalAlpha=.057;rect(g.createPattern(grain,'repeat'),0,0,1600,1200);g.globalAlpha=1
+ $('caption').textContent='0'+(state.series+1)+' / '+titles[state.series];$('dims').textContent=(w/5)+' × '+(h/5)+l(' см',' cm')
+ for(let key in state)Array.from($(key).children).forEach((el,i)=>{el.className=state[key]===i?'selected':'';el.setAttribute('aria-pressed',String(state[key]===i))})
+}
+function rndFixed(i){return [12,74,15,85,95,11,45][i]}
+for(let [key,items] of Object.entries({series:titles,walls,frames}))items.forEach((v,i)=>{let btn=document.createElement('button');btn.title=key==='series'?v:(key==='walls'?texts.l2:texts.l3)+' '+(i+1);btn.setAttribute('aria-label',btn.title);if(key==='series'){poster(i);let a=document.createElement('canvas');a.width=120;a.height=150;a.getContext('2d').drawImage(C,0,0,400,500,0,0,120,150);let img=new Image();img.src=a.toDataURL();img.alt=v;btn.append(img)}else btn.style.background=v;btn.onclick=()=>{state[key]=i;draw()};$(key).append(btn)})
+$('size').oninput=draw;C.onpointerdown=e=>{drag=[e.clientX,e.clientY,x,y];C.setPointerCapture(e.pointerId)};C.onpointermove=e=>{if(!drag)return;let k=1600/C.getBoundingClientRect().width;x=drag[2]+(e.clientX-drag[0])*k;y=drag[3]+(e.clientY-drag[1])*k;draw()};C.onlostpointercapture=()=>drag=null;C.onkeydown=e=>{if(e.key.startsWith('Arrow')){e.preventDefault();x+=e.key==='ArrowLeft'?-10:e.key==='ArrowRight'?10:0;y+=e.key==='ArrowUp'?-10:e.key==='ArrowDown'?10:0;draw()}}
+$('reset').onclick=()=>{x=790;y=376;state={series:0,walls:0,frames:0};$('size').value=70;draw()};$('save').onclick=()=>{let a=document.createElement('a');a.href=C.toDataURL();a.download='wallroom.png';a.click()};draw()
+</script></html>
